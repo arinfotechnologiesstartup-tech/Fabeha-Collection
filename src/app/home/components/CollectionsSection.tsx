@@ -2,97 +2,46 @@
 import React, { useEffect, useRef } from 'react';
 import AppImage from '@/components/ui/AppImage';
 
-interface ComparisonPair {
+interface CollectionItem {
   id: string;
-  conventional: {
-    label: string;
-    title: string;
-    description: string;
-    ingredients: string[];
-    image: string;
-    imageAlt: string;
-    warning: string;
-  };
-  natural: {
-    label: string;
-    title: string;
-    description: string;
-    ingredients: string[];
-    image: string;
-    imageAlt: string;
-    note: string;
-  };
-  ctaAfter?: boolean;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
 }
 
-const comparisons: ComparisonPair[] = [
-{
-  id: 'crayons',
-  conventional: {
-    label: 'Conventional',
-    title: 'Petroleum Crayon',
-    description: 'Derived from crude oil byproducts. Leaves a waxy, flat film. The smell is chemical; the colors, oddly uniform.',
-    ingredients: ['Paraffin wax (petroleum)', 'Synthetic pigment dyes', 'Chemical hardeners', 'Artificial fragrance'],
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_11b063c34-1772205670738.png",
-    imageAlt: 'Clinical white background with row of conventional petroleum wax crayons in flat plastic wrapping',
-    warning: 'Derived from non-renewable petroleum'
+const collections: CollectionItem[] = [
+  {
+    id: 'cushion-covers',
+    title: 'Cushion Covers',
+    description: 'Beautifully embroidered and hand-tufted cushion covers to add texture and color to your living spaces.',
+    image: '/assets/images/cushion-cover-abstract-boho-square-02.jpg',
+    imageAlt: 'Handcrafted abstract cushion cover'
   },
-  natural: {
-    label: 'Fabeha Collection',
-    title: 'Beeswax Crayon',
-    description: 'Hand-rolled from raw beeswax and mineral earth pigments. Lays down rich, luminous color that blends like butter.',
-    ingredients: ['Raw beeswax', 'Mineral earth pigments', 'Plant-based wax hardener'],
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1cc9e1599-1772205671496.png",
-    imageAlt: 'Warm golden beeswax crayons with earthy pigment colors arranged on natural linen cloth with honeycomb texture',
-    note: 'Only 3 ingredients. All from the earth.'
+  {
+    id: 'bolsters-pillows',
+    title: 'Bolsters & Pillows',
+    description: 'Elegant cylindrical bolsters and accent pillows, perfect for lounging and decorative layering.',
+    image: '/assets/images/bolster-cover-sunflower-store-display-01.jpg',
+    imageAlt: 'Sunflower embroidered bolster covers'
+  },
+  {
+    id: 'tote-bags',
+    title: 'Artisan Tote Bags',
+    description: 'Spacious, durable, and stylish tote bags featuring intricate floral and geometric embroidery.',
+    image: '/assets/images/tote-bag-floral-colorful-embroidered-01.jpg',
+    imageAlt: 'Embroidered tote bag with floral design'
+  },
+  {
+    id: 'macrame-decor',
+    title: 'Macramé & Decor',
+    description: 'Hand-knotted macramé wall hangings and woven textiles that bring a warm, bohemian touch to your home.',
+    image: '/assets/images/bolster-cover-woven-tassel-yellow-01.jpg',
+    imageAlt: 'Macrame wall hanging and woven textiles'
   }
-},
-{
-  id: 'paint',
-  conventional: {
-    label: 'Conventional',
-    title: 'Acrylic Paint',
-    description: 'Plastic suspended in water. Releases microplastics when dry, flakes off over time, and never fully biodegrades.',
-    ingredients: ['Acrylic polymer emulsion', 'Synthetic pigment', 'Preservatives (formaldehyde)', 'Defoamer chemicals', 'Fungicide additives'],
-    image: "https://images.unsplash.com/photo-1658284478175-e1d4a59a3eca",
-    imageAlt: 'Rows of identical plastic tubes of acrylic paint under harsh fluorescent lighting on white surface',
-    warning: 'Releases microplastics. Contains preservatives.'
-  },
-  natural: {
-    label: 'Fabeha Collection',
-    title: 'Clay & Mineral Pigment',
-    description: 'Ground from ochre, lapis, and iron-rich clay. Mixed with water and a drop of honey. The oldest paint on earth.',
-    ingredients: ['Iron oxide ochre', 'Kaolin clay', 'Raw honey binder', 'Spring water'],
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_18caa60fd-1772205671067.png",
-    imageAlt: 'Small ceramic bowls of rich earthy mineral pigment powders in ochre, sienna, and deep blue arranged on oak table',
-    note: 'Four ingredients. Used for 40,000 years.'
-  },
-  ctaAfter: true
-},
-{
-  id: 'glitter',
-  conventional: {
-    label: 'Conventional',
-    title: 'Plastic Glitter',
-    description: 'Tiny shards of aluminized polyester. Each piece will outlive everyone who ever used it. Found in ocean sediment worldwide.',
-    ingredients: ['Polyethylene terephthalate (PET)', 'Aluminum coating', 'Synthetic dye pigment'],
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b1a86adf-1772205667979.png",
-    imageAlt: 'Harsh closeup of synthetic plastic glitter under bright white light, appearing cold and industrial',
-    warning: 'Microplastic. Never biodegrades.'
-  },
-  natural: {
-    label: 'Fabeha Collection',
-    title: 'Mica Flake',
-    description: 'Hand-mined mica, split along its natural planes. Catches light the way morning dew catches light — alive, not manufactured.',
-    ingredients: ['Natural mica mineral', 'Iron oxide tint (optional)'],
-    image: "https://img.rocket.new/generatedImages/rocket_gen_img_1b974b7e3-1772205668215.png",
-    imageAlt: 'Natural mica flakes catching warm golden light on dark wood surface, showing iridescent mineral shimmer',
-    note: 'Two ingredients. Mined, not manufactured.'
-  }
-}];
+];
 
-
-export default function ComparisonSection() {
+export default function CollectionsSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -115,137 +64,56 @@ export default function ComparisonSection() {
   }, []);
 
   return (
-    <section id="compare" ref={sectionRef} className="relative py-24 bg-cream overflow-hidden">
+    <section id="collections" ref={sectionRef} className="relative py-24 bg-cream overflow-hidden">
       {/* Section header */}
-      <div className="max-w-7xl mx-auto px-6 text-center mb-20">
+      <div className="max-w-7xl mx-auto px-6 text-center mb-16">
         <div
           ref={(el) => {cardRefs.current[0] = el;}}
           className="reveal-up">
           
-          <p className="text-terracotta font-semibold uppercase tracking-[0.3em] text-xs mb-4">The Comparison Journey</p>
+          <p className="text-terracotta font-semibold uppercase tracking-[0.3em] text-xs mb-4">Explore</p>
           <h2 className="font-display text-5xl md:text-7xl text-mulberry leading-[0.92] tracking-tight mb-6">
-            Feel the<br />
-            <span className="italic font-normal text-terracotta">difference.</span>
+            Our <span className="italic font-normal text-terracotta">Collection.</span>
           </h2>
           <p className="text-warm-brown/70 text-lg font-light max-w-xl mx-auto leading-relaxed">
-            Scroll through each pair. The ingredient lists get shorter.
-            The textures get richer. The choice becomes clear.
+            From intricate embroidery to cozy tufted designs, discover handcrafted pieces made for every room.
           </p>
         </div>
       </div>
 
-      {/* Comparison pairs */}
-      <div className="space-y-32 max-w-7xl mx-auto px-6">
-        {comparisons.map((pair, idx) =>
-        <div key={pair.id}>
-            {/* Card pair */}
-            <div className="relative flex flex-col md:flex-row items-center justify-center gap-6 md:gap-0">
-              {/* Conventional card — desaturated/clinical */}
-              <div
-              ref={(el) => {cardRefs.current[idx * 3 + 1] = el;}}
-              className="reveal-left delay-100 comparison-card md:card-stack-left w-full md:w-96 rounded-4xl overflow-hidden shadow-warm-lg"
-              style={{ filter: 'saturate(0.3) contrast(0.9) brightness(1.05)' }}>
+      {/* Collections Grid */}
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          {collections.map((item, idx) => (
+            <div
+              key={item.id}
+              ref={(el) => {cardRefs.current[idx + 1] = el;}}
+              className="reveal-up group relative rounded-4xl overflow-hidden shadow-warm-xl aspect-[4/5] md:aspect-square"
+              style={{ transitionDelay: `${idx * 100}ms` }}
+            >
+              <AppImage
+                src={item.image}
+                alt={item.imageAlt}
+                fill
+                className="object-cover group-hover:scale-105 transition-transform duration-700"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-mulberry/90 via-mulberry/20 to-transparent" />
               
-                <div className="aspect-[4/3] overflow-hidden">
-                  <AppImage
-                  src={pair.conventional.image}
-                  alt={pair.conventional.imageAlt}
-                  width={400}
-                  height={300}
-                  className="w-full h-full object-cover" />
-                
-                </div>
-                <div className="bg-zinc-100 p-6">
-                  <span className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-2 block">
-                    {pair.conventional.label}
-                  </span>
-                  <h3 className="font-display text-2xl text-zinc-700 mb-2">{pair.conventional.title}</h3>
-                  <p className="text-sm text-zinc-500 leading-relaxed mb-4">{pair.conventional.description}</p>
-                  {/* Ingredient list */}
-                  <div className="border-t border-zinc-200 pt-4">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-zinc-400 mb-2">Ingredients</p>
-                    <ul className="space-y-1">
-                      {pair.conventional.ingredients.map((ing, i) =>
-                    <li key={i} className="flex items-center gap-2 text-xs text-zinc-500">
-                          <span className="w-1 h-1 rounded-full bg-zinc-300 flex-shrink-0" />
-                          {ing}
-                        </li>
-                    )}
-                    </ul>
-                  </div>
-                  <div className="mt-4 px-3 py-2 rounded-xl bg-zinc-200/60 text-xs text-zinc-500 font-medium">
-                    ⚠ {pair.conventional.warning}
-                  </div>
-                </div>
-              </div>
-
-              {/* VS badge */}
-              <div className="relative z-20 md:mx-[-16px] flex-shrink-0">
-                <div className="w-14 h-14 rounded-full bg-mulberry flex items-center justify-center shadow-warm-xl border-4 border-cream">
-                  <span className="font-display text-saffron font-bold text-sm">vs</span>
-                </div>
-              </div>
-
-              {/* Natural card — warm/textured */}
-              <div
-              ref={(el) => {cardRefs.current[idx * 3 + 2] = el;}}
-              className="reveal-right delay-200 comparison-card md:card-stack-right w-full md:w-96 rounded-4xl overflow-hidden shadow-warm-xl">
-              
-                <div className="aspect-[4/3] overflow-hidden relative">
-                  <AppImage
-                  src={pair.natural.image}
-                  alt={pair.natural.imageAlt}
-                  width={400}
-                  height={300}
-                  className="w-full h-full object-cover" />
-                
-                  <div className="absolute inset-0 bg-gradient-to-t from-mulberry/20 to-transparent" />
-                </div>
-                <div className="p-6" style={{ background: 'linear-gradient(135deg, #F9F3E8 0%, #F2E8D0 100%)' }}>
-                  <span className="text-xs font-semibold uppercase tracking-widest text-saffron mb-2 block">
-                    {pair.natural.label}
-                  </span>
-                  <h3 className="font-display text-2xl text-mulberry mb-2">{pair.natural.title}</h3>
-                  <p className="text-sm text-warm-brown/80 leading-relaxed mb-4">{pair.natural.description}</p>
-                  {/* Ingredient list — shorter! */}
-                  <div className="border-t border-saffron/20 pt-4">
-                    <p className="text-xs font-semibold uppercase tracking-widest text-terracotta mb-2">Ingredients</p>
-                    <ul className="space-y-1">
-                      {pair.natural.ingredients.map((ing, i) =>
-                    <li key={i} className="flex items-center gap-2 text-xs text-warm-brown/70">
-                          <span className="w-1 h-1 rounded-full bg-saffron flex-shrink-0" />
-                          {ing}
-                        </li>
-                    )}
-                    </ul>
-                  </div>
-                  <div className="mt-4 px-3 py-2 rounded-xl bg-saffron/15 text-xs text-mulberry font-semibold border border-saffron/20">
-                    ✓ {pair.natural.note}
-                  </div>
+              <div className="absolute bottom-0 left-0 right-0 p-8 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <h3 className="font-display text-3xl md:text-4xl text-saffron mb-3">{item.title}</h3>
+                <p className="text-white/90 text-sm md:text-base font-light leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100 max-w-sm">
+                  {item.description}
+                </p>
+                <div className="mt-6 flex items-center gap-2 text-saffron opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-200">
+                  <span className="text-xs uppercase tracking-widest font-semibold">Explore Collection</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
                 </div>
               </div>
             </div>
-
-            {/* CTA between comparisons (after every 2nd pair) */}
-            {pair.ctaAfter &&
-          <div
-            ref={(el) => {cardRefs.current[idx * 3 + 3] = el;}}
-            className="reveal-up delay-200 text-center mt-16">
-            
-                <a
-              href="#shop"
-              className="inline-flex items-center gap-3 px-10 py-5 rounded-full bg-mulberry text-saffron font-semibold text-lg hover:bg-terracotta hover:text-white transition-all shadow-warm-xl">
-              
-                  Shop the Collection
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </a>
-                <p className="text-warm-brown/50 text-sm mt-3 font-light">Free shipping on orders over $65</p>
-              </div>
-          }
-          </div>
-        )}
+          ))}
+        </div>
       </div>
 
       {/* Torn edge bottom */}
@@ -254,6 +122,6 @@ export default function ComparisonSection() {
           <path d="M0,70 C100,30 200,60 360,40 C520,20 600,55 760,35 C920,15 1000,50 1160,28 C1320,6 1380,42 1440,20 L1440,70 Z" />
         </svg>
       </div>
-    </section>);
-
+    </section>
+  );
 }

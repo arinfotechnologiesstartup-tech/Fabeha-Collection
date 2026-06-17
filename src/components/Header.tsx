@@ -33,14 +33,14 @@ export default function Header() {
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8 text-sm font-medium text-warm-brown/70">
-          <a href="#about" className="hover:text-terracotta transition-colors">Our Materials</a>
-          <a href="#compare" className="hover:text-terracotta transition-colors">Why Natural</a>
-          <a href="#community" className="hover:text-terracotta transition-colors">Community</a>
+          <a href="#new-arrivals" className="hover:text-terracotta transition-colors">New Arrivals</a>
+          <a href="#collections" className="hover:text-terracotta transition-colors">Collections</a>
+          <a href="#about" className="hover:text-terracotta transition-colors">About Us</a>
           <a
             href="#shop"
             className="px-5 py-2.5 rounded-full bg-mulberry text-saffron font-semibold text-sm hover:bg-terracotta hover:text-white transition-all shadow-warm-sm"
           >
-            Shop the Collection
+            Shop Now
           </a>
         </div>
 
@@ -59,10 +59,10 @@ export default function Header() {
       {/* Mobile menu */}
       {menuOpen && (
         <div className="md:hidden absolute top-full left-0 right-0 bg-cream/95 backdrop-blur-md border-b border-saffron/10 px-6 py-6 flex flex-col gap-4">
-          <a href="#about" onClick={() => setMenuOpen(false)} className="text-warm-brown font-medium hover:text-terracotta transition-colors">Our Materials</a>
-          <a href="#compare" onClick={() => setMenuOpen(false)} className="text-warm-brown font-medium hover:text-terracotta transition-colors">Why Natural</a>
-          <a href="#community" onClick={() => setMenuOpen(false)} className="text-warm-brown font-medium hover:text-terracotta transition-colors">Community</a>
-          <a href="#shop" onClick={() => setMenuOpen(false)} className="px-5 py-3 rounded-full bg-mulberry text-saffron font-semibold text-center">Shop the Collection</a>
+          <a href="#new-arrivals" onClick={() => setMenuOpen(false)} className="text-warm-brown font-medium hover:text-terracotta transition-colors">New Arrivals</a>
+          <a href="#collections" onClick={() => setMenuOpen(false)} className="text-warm-brown font-medium hover:text-terracotta transition-colors">Collections</a>
+          <a href="#about" onClick={() => setMenuOpen(false)} className="text-warm-brown font-medium hover:text-terracotta transition-colors">About Us</a>
+          <a href="#shop" onClick={() => setMenuOpen(false)} className="px-5 py-3 rounded-full bg-mulberry text-saffron font-semibold text-center">Shop Now</a>
         </div>
       )}
     </nav>

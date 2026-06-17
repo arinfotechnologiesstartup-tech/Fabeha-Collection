@@ -2,10 +2,11 @@ import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import HeroSection from './components/HeroSection';
-import ComparisonSection from './components/ComparisonSection';
-import LifestyleProofSection from './components/LifestyleProofSection';
+import NewArrivalsSection from './components/NewArrivalsSection';
+import CollectionsSection from './components/CollectionsSection';
+import AboutSection from './components/AboutSection';
 import TestimonialsSection from './components/TestimonialsSection';
-import FinalCtaSection from './components/FinalCtaSection';
+import FaqAndCtaSection from './components/FaqAndCtaSection';
 import StickyKitBar from './components/StickyKitBar';
 
 export default function HomePage() {
@@ -13,10 +14,11 @@ export default function HomePage() {
     <main className="bg-cream overflow-x-hidden">
       <Header />
       <HeroSection />
-      <ComparisonSection />
-      <LifestyleProofSection />
+      <NewArrivalsSection />
+      <CollectionsSection />
+      <AboutSection />
       <TestimonialsSection />
-      <FinalCtaSection />
+      <FaqAndCtaSection />
       <Footer />
       <StickyKitBar />
     </main>

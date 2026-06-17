@@ -4,27 +4,27 @@ import AppImage from '@/components/ui/AppImage';
 
 const testimonials = [
 {
-  name: 'Meridith Calloway',
-  role: 'Homeschool parent · Portland, OR',
-  quote: 'My kids have been drawing with these beeswax crayons for two years. The colors they produce are unlike anything I\'ve seen from a box store — warm, layered, alive. And I never worry about what\'s on their hands.',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_154d8e825-1772100353078.png",
-  imageAlt: 'Portrait of Meridith, a warm-smiling woman in her 30s with wavy auburn hair against a soft natural background',
+  name: 'Ayesha K.',
+  role: 'Verified Buyer',
+  quote: 'Beautiful collection and amazing quality. The cushion covers looked exactly like the pictures and added so much life to my living room.',
+  image: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop",
+  imageAlt: 'Portrait of a happy customer',
   accent: 'saffron'
 },
 {
-  name: 'Priya Ravenscroft',
-  role: 'Fiber artist · Asheville, NC',
-  quote: 'I switched to Fabeha Collection\'s plant dyes two seasons ago. The indigo is extraordinary — it shifts from slate to cobalt depending on how the yarn takes it. You simply cannot replicate that with synthetic dye.',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_14f3d1b90-1772205669325.png",
-  imageAlt: 'Portrait of Priya, a focused woman with dark hair and warm brown skin holding a skein of hand-dyed yarn',
+  name: 'Priya M.',
+  role: 'Verified Buyer',
+  quote: 'Great customer service and fast delivery. Will definitely order again.',
+  image: "https://images.unsplash.com/photo-1531123897727-8f129e1bf98c?q=80&w=200&auto=format&fit=crop",
+  imageAlt: 'Portrait of a happy customer',
   accent: 'terracotta'
 },
 {
-  name: 'Thomas Eriksen',
-  role: 'Kindergarten teacher · Burlington, VT',
-  quote: 'Our classroom budget is tight, but I convinced our director to switch after showing her the ingredient list comparison. Fifteen children, zero reactions. The mica flakes in particular have become a favorite for our solstice projects.',
-  image: "https://img.rocket.new/generatedImages/rocket_gen_img_165998436-1772056487608.png",
-  imageAlt: 'Portrait of Thomas, a bearded man in his 40s with kind eyes and a relaxed smile outdoors',
+  name: 'Sara T.',
+  role: 'Verified Buyer',
+  quote: 'Gorgeous embroidery and amazing fabric quality. Highly recommended for home decor.',
+  image: "https://images.unsplash.com/photo-1548142813-c348350df52b?q=80&w=200&auto=format&fit=crop",
+  imageAlt: 'Portrait of a happy customer',
   accent: 'mauve'
 }];
 
@@ -86,10 +86,10 @@ export default function TestimonialsSection() {
           ref={(el) => {cardRefs.current[0] = el;}}
           className="reveal-up text-center mb-16">
           
-          <p className="text-mauve font-semibold uppercase tracking-[0.3em] text-xs mb-4">From the Community</p>
+          <p className="text-mauve font-semibold uppercase tracking-[0.3em] text-xs mb-4">What Our Customers Say</p>
           <h2 className="font-display text-5xl md:text-6xl text-mulberry leading-[0.92] tracking-tight">
-            Made by real<br />
-            <span className="italic font-normal text-mauve">hands.</span>
+            Loved by<br />
+            <span className="italic font-normal text-mauve">happy shoppers.</span>
           </h2>
         </div>
 
@@ -144,7 +144,7 @@ export default function TestimonialsSection() {
         {/* Marquee of material names */}
         <div className="mt-20 overflow-hidden -mx-6">
           <div className="animate-marquee whitespace-nowrap">
-            {['Beeswax · ', 'Mineral Pigment · ', 'Plant Dye · ', 'Mica Flake · ', 'Kaolin Clay · ', 'Iron Ochre · ', 'Raw Honey · ', 'Pressed Flowers · ', 'Beeswax · ', 'Mineral Pigment · ', 'Plant Dye · ', 'Mica Flake · ', 'Kaolin Clay · ', 'Iron Ochre · ', 'Raw Honey · ', 'Pressed Flowers · '].map((item, i) =>
+            {['Premium Fabrics · ', 'Perfect Fitting · ', 'Elegant Designs · ', 'Affordable Luxury · ', 'Premium Fabrics · ', 'Perfect Fitting · ', 'Elegant Designs · ', 'Affordable Luxury · ', 'Premium Fabrics · ', 'Perfect Fitting · ', 'Elegant Designs · ', 'Affordable Luxury · '].map((item, i) =>
             <span
               key={i}
               className="inline-block font-display italic text-2xl md:text-3xl text-mulberry/30 mx-2">

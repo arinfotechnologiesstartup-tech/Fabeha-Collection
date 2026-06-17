@@ -4,40 +4,40 @@ import AppImage from '@/components/ui/AppImage';
 
 const newArrivals = [
 {
-  image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=1000&auto=format&fit=crop",
-  alt: 'Woman in beautiful ethnic kurti',
-  label: 'Floral Kurti Set',
-  medium: 'Premium Cotton'
+  image: "/assets/images/cushion-cover-sunflower-square-01.jpg",
+  alt: 'Sunflower embroidered square cushion cover',
+  label: 'Sunflower Bloom',
+  medium: 'Tufted Cotton'
 },
 {
-  image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1000&auto=format&fit=crop",
-  alt: 'Elegant festive wear lehenga',
-  label: 'Festive Lehenga',
-  medium: 'Silk Blend'
+  image: "/assets/images/tote-bag-floral-colorful-embroidered-01.jpg",
+  alt: 'Colorful floral embroidered tote bag',
+  label: 'Floral Tote',
+  medium: 'Embroidered Jute'
 },
 {
-  image: "https://images.unsplash.com/photo-1590400030613-2615a2046fa4?q=80&w=1000&auto=format&fit=crop",
-  alt: 'Traditional saree with intricate border',
-  label: 'Handwoven Saree',
-  medium: 'Pure Linen'
+  image: "/assets/images/bolster-cover-chevron-teal-mustard-01.jpg",
+  alt: 'Teal and mustard chevron bolster cover',
+  label: 'Chevron Bolster',
+  medium: 'Handwoven Cotton'
 },
 {
-  image: "https://images.unsplash.com/photo-1590400030807-f6bb2d3550e2?q=80&w=1000&auto=format&fit=crop",
-  alt: 'Chic fusion wear outfit',
-  label: 'Fusion Maxi',
-  medium: 'Georgette'
+  image: "/assets/images/cushion-cover-geometric-bohemian-01.jpg",
+  alt: 'Bohemian geometric patterned cushion cover',
+  label: 'Boho Geometric',
+  medium: 'Textured Weave'
 },
 {
-  image: "https://images.unsplash.com/photo-1610030469502-3c8cfaec65fb?q=80&w=1000&auto=format&fit=crop",
-  alt: 'Casual everyday ethnic top',
-  label: 'Everyday Tunic',
-  medium: 'Breathable Khadi'
+  image: "/assets/images/cushion-cover-butterfly-flower-square-01.jpg",
+  alt: 'Butterfly and flower embroidered cushion cover',
+  label: 'Butterfly Garden',
+  medium: 'Premium Linen'
 },
 {
-  image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=1000&auto=format&fit=crop",
-  alt: 'Embroidered party wear suit',
-  label: 'Embroidered Suit',
-  medium: 'Chiffon & Zari'
+  image: "/assets/images/cushion-cover-bird-embroidered-square-01.jpg",
+  alt: 'Vintage bird embroidered cushion cover',
+  label: 'Vintage Avian',
+  medium: 'Crewel Embroidery'
 }];
 
 
@@ -81,14 +81,14 @@ export default function NewArrivalsSection() {
             New <span className="italic font-normal text-terracotta">Arrivals.</span>
           </h2>
           <p className="text-warm-brown/70 text-lg font-light max-w-lg mx-auto leading-relaxed mb-6">
-            Fresh styles, vibrant colors, and trending designs handpicked for the modern woman. Browse our newest collection and find your next favorite outfit.
+            Fresh textures, vibrant colors, and handcrafted designs chosen for the modern home. Browse our newest collection and find your next favorite decor piece.
           </p>
 
           <div className="flex flex-wrap justify-center gap-4 text-sm font-medium text-warm-brown/80 mb-4">
-            <span className="flex items-center gap-1">✨ Premium Fabrics</span>
-            <span className="flex items-center gap-1">✨ Comfortable Fits</span>
-            <span className="flex items-center gap-1">✨ Elegant Designs</span>
-            <span className="flex items-center gap-1">✨ Affordable Luxury</span>
+            <span className="flex items-center gap-1">✨ Premium Materials</span>
+            <span className="flex items-center gap-1">✨ Handcrafted</span>
+            <span className="flex items-center gap-1">✨ Unique Textures</span>
+            <span className="flex items-center gap-1">✨ Artisan Made</span>
           </div>
         </div>
 

@@ -43,8 +43,8 @@ export default function HeroSection() {
       {/* Full-bleed lifestyle photo */}
       <div className="absolute inset-0 z-0">
         <AppImage
-          src="https://images.unsplash.com/photo-1583391733959-f1830687f2e8?q=80&w=2574&auto=format&fit=crop"
-          alt="Woman wearing elegant ethnic wear"
+          src="/assets/images/store-display-shelf-multiple-01.jpg"
+          alt="Beautiful handcrafted cushion covers on display"
           fill
           className="object-cover object-top"
           priority />
@@ -94,7 +94,7 @@ export default function HeroSection() {
               <span className="text-saffron italic font-display font-normal">Every Thread.</span>
             </h1>
             <p className="text-white/80 text-lg md:text-xl font-light leading-relaxed max-w-xl mt-6">
-              Discover beautiful ethnic and fusion wear designed for women who love style, comfort, and confidence. From everyday elegance to festive glamour, Fabeha Collection brings you carefully curated outfits that make every moment special.
+              Discover beautiful handcrafted home decor designed to bring warmth, texture, and personality to your living spaces. From elegant cushion covers to embroidered tote bags, Fabeha Collection brings you carefully curated pieces that make every corner special.
             </p>
           </div>
 
